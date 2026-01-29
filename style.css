@@ -1,0 +1,220 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(
+        -45deg,
+        #1d2671,
+        #c33764,
+        #283c86,
+        #45a247
+    );
+    background-size: 400% 400%;
+    animation: gradientMove 15s ease infinite;
+    transition: 0.5s;
+}
+
+
+/* DARK MODE */
+body.dark {
+    background: linear-gradient(
+        -45deg,
+        #000000,
+        #1f1f1f,
+        #2c2c2c,
+        #0f2027
+    );
+    background-size: 400% 400%;
+    animation: gradientMove 15s ease infinite;
+}
+
+/* BACKGROUND ANIMASI */
+.background span {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: rgba(255,255,255,0.3);
+    animation: move 10s linear infinite;
+}
+
+.background span:nth-child(1) {
+    left: 20%;
+    animation-duration: 8s;
+}
+.background span:nth-child(2) {
+    left: 50%;
+    animation-duration: 12s;
+}
+.background span:nth-child(3) {
+    left: 80%;
+    animation-duration: 6s;
+}
+
+@keyframes move {
+    from {
+        bottom: -50px;
+        transform: rotate(0deg);
+    }
+    to {
+        bottom: 110%;
+        transform: rotate(360deg);
+    }
+}
+
+/* CARD */
+.container {
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.card {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    padding: 30px;
+    border-radius: 20px;
+    width: 320px;
+    text-align: center;
+    color: white;
+    animation: fadeIn 1.5s ease;
+}
+
+.profile {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid white;
+    margin-bottom: 15px;
+}
+
+.kelas {
+    margin-bottom: 15px;
+    opacity: 0.9;
+}
+
+button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    border-radius: 25px;
+    border: none;
+    background: #ff9800;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    background: #ffc107;
+}
+
+/* DARK MODE BUTTON */
+.dark-toggle {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(255,255,255,0.2);
+    border: none;
+    border-radius: 50%;
+    padding: 10px;
+    cursor: pointer;
+}
+
+/* ANIMASI */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* === TAMBAHAN SECTION CITA-CITA === */
+.cita {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.15);
+    animation: fadeIn 2s ease;
+}
+
+.cita h2 {
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.cita p {
+    font-size: 14px;
+    line-height: 1.5;
+}
+@keyframes gradientMove {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+/* === LOADING INTRO === */
+#loading {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(
+        -45deg,
+        #1d2671,
+        #c33764,
+        #283c86,
+        #45a247
+    );
+    background-size: 400% 400%;
+    animation: gradientMove 10s ease infinite;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    color: white;
+}
+
+#loading p {
+    margin-top: 15px;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+/* Spinner */
+.loader {
+    width: 45px;
+    height: 45px;
+    border: 4px solid rgba(255,255,255,0.3);
+    border-top: 4px solid white;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Fade out effect */
+.hide-loading {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1s ease;
+}
